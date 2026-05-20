@@ -1,0 +1,143 @@
+{
+  "entities": {
+    "student": {
+      "title": "Student",
+      "description": "Student academic profile record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "grade": { "type": "string" },
+        "room": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "matricula": { "type": "string" },
+        "schoolId": { "type": "string" }
+      },
+      "required": ["id", "name", "grade", "room", "avatarUrl", "matricula", "schoolId"]
+    },
+    "classInfo": {
+      "title": "Class Info",
+      "description": "Information on classes assigned to teachers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "room": { "type": "string" },
+        "studentsCount": { "type": "number" }
+      },
+      "required": ["id", "code", "name", "room", "studentsCount"]
+    },
+    "gradeItem": {
+      "title": "Grade Item",
+      "description": "Indicates active grades for a student",
+      "type": "object",
+      "properties": {
+        "discipline": { "type": "string" },
+        "n1": { "type": "number" },
+        "n2": { "type": "number" },
+        "media": { "type": "number" },
+        "faltas": { "type": "number" },
+        "status": { "type": "string", "enum": ["APROVADO", "RECUPERAÇÃO"] }
+      },
+      "required": ["discipline", "n1", "n2", "media", "faltas", "status"]
+    },
+    "medicalCertificate": {
+      "title": "Medical Certificate",
+      "description": "Medical certificates submitted by parent",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["Homologado", "Processando"] }
+      },
+      "required": ["id", "title", "date", "status"]
+    },
+    "chat": {
+      "title": "Chat / Conversation",
+      "description": "Direct communication channels",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "subject": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "time": { "type": "string" },
+        "online": { "type": "boolean" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "name", "role", "subject", "avatarUrl", "lastMessage", "time", "online", "active"]
+    },
+    "message": {
+      "title": "Message",
+      "description": "An individual chat message",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "text": { "type": "string" },
+        "time": { "type": "string" },
+        "seenByMarcos": { "type": "boolean" },
+        "attachment": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "size": { "type": "string" },
+            "type": { "type": "string" }
+          }
+        }
+      },
+      "required": ["id", "senderId", "senderName", "senderRole", "avatarUrl", "text", "time"]
+    },
+    "broadcast": {
+      "title": "Broadcast Activity Item",
+      "description": "General announcements shared",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["warning", "parent", "check"] },
+        "content": { "type": "string" },
+        "time": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "authorName": { "type": "string" }
+      },
+      "required": ["id", "type", "content", "time"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "student",
+      "description": "Student profiles collection"
+    },
+    "/classes/{classId}": {
+      "schema": "classInfo",
+      "description": "Academic classes"
+    },
+    "/students/{studentId}/grades/{gradeId}": {
+      "schema": "gradeItem",
+      "description": "Grades per student"
+    },
+    "/students/{studentId}/certificates/{certificateId}": {
+      "schema": "medicalCertificate",
+      "description": "Active certificates uploaded by parents for a student"
+    },
+    "/chats/{chatId}": {
+      "schema": "chat",
+      "description": "Communication rooms and metadata"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "message",
+      "description": "Direct message logs"
+    },
+    "/broadcasts/{broadcastId}": {
+      "schema": "broadcast",
+      "description": "Recent notifications board"
+    }
+  }
+}

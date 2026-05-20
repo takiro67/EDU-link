@@ -1,0 +1,6 @@
+{
+  "name": "EDULink",
+  "description": "Portal acadêmico e de comunicação escolar integrado para alunos, responsáveis e professores.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
